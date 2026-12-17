@@ -1,0 +1,44 @@
+{
+  "name": "sqlite-glass",
+  "version": "1.0.0",
+  "description": "iOS 毛玻璃风格的 SQLite 数据库查看与编辑工具，内置 JSON 可视化编辑器，支持 Windows（Electron）",
+  "repository": "ztgege/sqlite-json-studio",
+  "main": "src/main.js",
+  "author": "sqlite-glass",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . SQLiteGlass --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=build/icon.ico --app-version=1.0.0 --ignore=^/dist --win32metadata.CompanyName=\"SQLite Glass\" --win32metadata.ProductName=\"SQLite Glass\"",
+    "portable": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.sqliteglass.app",
+    "productName": "SQLiteGlass",
+    "directories": {
+      "output": "dist-portable",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SQLiteGlass-${version}-x64.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}

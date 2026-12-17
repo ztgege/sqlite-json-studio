@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-portable/
+build/.tmp/
+
+# 本地临时产物
+.trae-html-share-packages/
+*.log
+npm-debug.log*
+
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
